@@ -12,7 +12,6 @@ import { RawSerialDrawer } from './components/RawSerialDrawer'
 import { ThresholdAlertStrip } from './components/ThresholdAlertStrip'
 import { ThresholdSettings } from './components/ThresholdSettings'
 import { VirtualLcd } from './components/VirtualLcd'
-import { WeatherForecastCard } from './components/WeatherForecastCard'
 import { getSimScenario, startSimulator } from './dev/simulator'
 import { startContinuousAlarm, stopAlarm, unlockAudio, type AlarmMode } from './lib/alarm'
 import { useNow } from './hooks/useNow'
@@ -177,8 +176,7 @@ export default function App() {
             <AltimeterHud reading={state.latest} />
           </section>
 
-          <section className="grid gap-4 xl:grid-cols-2">
-            <WeatherForecastCard readings={state.sessionRows} />
+          <section className="grid gap-4">
             <AlarmPanel
               mode={alarmMode}
               thresholdC={alarmThresholdC}
